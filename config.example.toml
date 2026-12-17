@@ -1,0 +1,53 @@
+# wa-mcp configuration example
+# Default config path: ~/.config/wa-mcp/config.toml
+# You can override the path via --config or WA_MCP_CONFIG.
+
+[whatsapp]
+# macOS native WhatsApp App Group container directory.
+# Defaults to ~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared
+# data_dir = "~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared"
+
+# Optional: your own JIDs / LIDs / phone numbers to improve @mention-of-me detection.
+# Even if left empty, wa-mcp automatically infers your LID/JID from replies to your messages.
+# my_jids = ["1234567890@lid", "8613800138000@s.whatsapp.net"]
+
+# Copy exact chat_id values from list_chats. Names, session numbers and blank entries
+# are rejected. An omitted list or [] allows all visible chats.
+# When the list is non-empty, only the listed chat JIDs
+# are visible to MCP clients across all tools (list_chats, get_messages, search_messages,
+# get_media_info, get_image, list_contacts, and quoted replies).
+# allowed_chats = ["120363000000000000@g.us", "123456789012345@lid"]
+
+[server]
+# Bind address for `wa-mcp serve --http`. Keep 127.0.0.1 for local-only / Cloudflare Tunnel.
+host = "127.0.0.1"
+port = 8787
+
+# HTTP mode REQUIRES authentication by default.
+# Set a strong random secret here (or via WA_MCP_AUTH_TOKEN / --auth-token).
+# auth_token = "replace-with-a-long-random-secret"
+
+# Only set true if you explicitly want unauthenticated HTTP on 127.0.0.1/localhost.
+# Never allowed for non-loopback hosts.
+allow_unauthenticated_local = false
+
+# Optional extra allowed HTTP `Host` values (e.g. your Cloudflare Tunnel domain).
+# Loopback hosts (`127.0.0.1`, `localhost`, `[::1]`) are always permitted.
+# allowed_hosts = ["wa-mcp.example.com"]
+
+[media]
+# Maximum width/height (in pixels) when returning images via `get_image`.
+max_image_dimension = 1280
+# JPEG quality (35-98) for re-encoded images returned via `get_image`.
+jpeg_quality = 82
+# Maximum encoded image payload in bytes before further downscaling (default 1.5 MiB).
+max_image_bytes = 1572864
+# Maximum raw image file size to read/decode from disk (default 25 MiB).
+max_raw_image_bytes = 26214400
+
+[aliases]
+# Highest-priority custom display names mapped by JID, LID, phone number, or numeric ID.
+# Examples:
+# "123456789012345@lid" = "Boss (Alex)"
+# "14155551234@s.whatsapp.net" = "PM - Sarah"
+# "120363000000000000@g.us" = "Backend Team"
